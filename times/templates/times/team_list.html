@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Times de Futebol</title>
+    <style>
+        :root {
+            color-scheme: light;
+            --bg: #0f172a;
+            --surface: rgba(15, 23, 42, 0.92);
+            --surface-2: rgba(30, 41, 59, 0.9);
+            --border: rgba(148, 163, 184, 0.18);
+            --accent: #38bdf8;
+            --text: #e2e8f0;
+            --muted: #94a3b8;
+            --card: rgba(15, 23, 42, 0.75);
+            --shadow: 0 24px 80px rgba(15, 23, 42, 0.25);
+        }
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background: radial-gradient(circle at top left, rgba(56, 189, 248, 0.18), transparent 28%),
+                        radial-gradient(circle at bottom right, rgba(168, 85, 247, 0.18), transparent 26%),
+                        linear-gradient(180deg, #020617 0%, #0f172a 100%);
+            color: var(--text);
+        }
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(56, 189, 248, 0.08), transparent 40%),
+                        linear-gradient(225deg, rgba(168, 85, 247, 0.08), transparent 35%);
+            pointer-events: none;
+        }
+        .page {
+            width: min(1180px, calc(100% - 32px));
+            margin: 0 auto;
+            padding: 40px 0 80px;
+        }
+        .hero {
+            display: grid;
+            gap: 18px;
+            margin-bottom: 32px;
+            padding: 32px;
+            border: 1px solid var(--border);
+            border-radius: 28px;
+            background: var(--surface);
+            box-shadow: var(--shadow);
+            backdrop-filter: blur(14px);
+        }
+        .hero h1 {
+            margin: 0;
+            font-size: clamp(2.5rem, 3.5vw, 4rem);
+            line-height: 1.02;
+        }
+        .hero p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 1.05rem;
+            max-width: 720px;
+        }
+        .table-card {
+            overflow: hidden;
+            border-radius: 24px;
+            border: 1px solid var(--border);
+            background: var(--card);
+            backdrop-filter: blur(18px);
+            box-shadow: var(--shadow);
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 320px;
+        }
+        thead {
+            background: rgba(15, 23, 42, 0.96);
+        }
+        th, td {
+            padding: 18px 20px;
+            text-align: left;
+            border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+        }
+        th {
+            font-size: 0.95rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: #94a3b8;
+        }
+        tbody tr {
+            transition: transform 200ms ease, background-color 200ms ease;
+        }
+        tbody tr:hover {
+            transform: translateX(6px);
+            background: rgba(255, 255, 255, 0.04);
+        }
+        td {
+            font-size: 1rem;
+        }
+        .empty-state {
+            display: grid;
+            place-items: center;
+            min-height: 220px;
+            padding: 40px 24px;
+            color: var(--muted);
+            text-align: center;
+        }
+        .empty-state strong {
+            color: var(--text);
+        }
+        @media (max-width: 720px) {
+            .hero {
+                padding: 24px;
+            }
+            th, td {
+                padding: 14px 16px;
+            }
+            .hero h1 {
+                font-size: 2.4rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main class="page">
+        <section class="hero">
+            <div>
+                <p>Dashboard de times</p>
+                <h1>Times de Futebol</h1>
+            </div>
+            <p>Confira os clubes cadastrados e seus detalhes. Use o admin do Django para adicionar, editar ou remover times.</p>
+        </section>
+
+        <section class="table-card">
+            {% if teams %}
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Nome</th>
+                            <th>Cidade</th>
+                            <th>Fundado</th>
+                            <th>Estádio</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for team in teams %}
+                            <tr>
+                                <td>{{ team.name }}</td>
+                                <td>{{ team.city }}</td>
+                                <td>{{ team.founded }}</td>
+                                <td>{{ team.stadium }}</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% else %}
+                <div class="empty-state">
+                    <p><strong>Nenhum time cadastrado ainda.</strong><br>Adicione times pela interface admin para vê-los aqui.</p>
+                </div>
+            {% endif %}
+        </section>
+    </main>
+</body>
+</html>
